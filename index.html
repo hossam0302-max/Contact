@@ -917,6 +917,197 @@ img {
 .faq-answer { display: none; }
 .faq-item.open .faq-answer { display: block; }
 
+.branches-view {
+  display: none;
+  min-height: 100vh;
+  background: var(--bg-page);
+}
+.branches-view.active { display: block; }
+.app.branches-open > .site-header,
+.app.branches-open > main,
+.app.branches-open > .site-footer { display: none; }
+.app.branches-open .branches-view { display: block; }
+
+.branches-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+  display: grid;
+  gap: 28px;
+}
+.branches-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green-primary);
+  font-weight: 600;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.guide-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: linear-gradient(105deg, #1f8a5a 0%, #166b45 100%);
+  color: #fff;
+  border-radius: var(--radius-card);
+  padding: 28px 32px;
+  box-shadow: 0 8px 24px rgba(20, 102, 68, 0.18);
+}
+.guide-banner h2 {
+  margin: 0 0 8px;
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+.guide-banner p {
+  margin: 0;
+  max-width: 52ch;
+  opacity: 0.95;
+  font-size: 0.95rem;
+}
+.guide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  background: #fff;
+  color: var(--green-primary);
+  border: 0;
+  border-radius: var(--radius-btn);
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.branches-section-title {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  color: var(--green-primary);
+  font-weight: 700;
+}
+.map-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.map-frame {
+  position: relative;
+  height: min(52vh, 460px);
+  background: #dfe8e4;
+}
+.map-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.address-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--green-primary);
+  color: #fff;
+  padding: 14px 18px;
+}
+.address-bar .pin {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+}
+.address-bar p {
+  margin: 0;
+  font-size: 0.95rem;
+  flex: 1;
+}
+.address-close {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.hours-board {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+.hours-board .hours-text {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+.hours-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #eaf6f0;
+  border-radius: 999px;
+  padding: 14px 18px;
+  flex-wrap: wrap;
+}
+.hours-point {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+.hours-point .badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--green-primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.hours-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--green-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .guide-banner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px;
+  }
+  .guide-btn { justify-content: center; }
+  .hours-track {
+    border-radius: 16px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hours-mid { transform: rotate(90deg); margin: 4px 0; }
+}
+
   </style>
 </head>
 <body>
@@ -984,7 +1175,7 @@ img {
       <h3>الرقم الموحد 939</h3>
       <p class="card-desc">للاستفسارات والبلاغات والشكاوى والحصول على الدعم من ممثلي خدمة المستفيدين.</p>
       <span class="status-badge mint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>يعمل 24 ساعة جميع أيام الأسبوع</span>
-      <a class="btn primary" href="tel:939">اتصل الآن<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn primary" href="tel:20939" target="_blank" rel="noreferrer">اتصل الآن<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       
     </article>
     <article class="service-card">
@@ -1009,7 +1200,7 @@ img {
       <h3>الدعم الفني عن طريق البريد الاكتروني</h3>
       <p class="card-desc">للدعم الفني</p>
       <span class="status-badge mint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>أيام العمل الرسمية 8:00 صباحاً - 2:00 مساءً</span>
-      <a class="btn primary" href="mailto:E-services@mewa.gov.sa">إرسال بريد إلكتروني<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn primary" href="mailto:E-services@mewa.gov.sa" target="_blank" rel="noreferrer">إرسال بريد إلكتروني<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       
     </article>
     <article class="service-card">
@@ -1017,22 +1208,15 @@ img {
       <h3>منصة X</h3>
       <p class="card-desc">تابع حساب خدمات المستفيدين الرسمي وتواصل معنا عبر منصة X للاستفسارات العامة.</p>
       <span class="status-badge mint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>يعمل 24 ساعة جميع أيام الأسبوع</span>
-      <a class="btn primary" href="https://x.com/CARE_MEWA" target="_blank" rel="noreferrer">الانتقال إلى منصة X<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn primary" href="https://x.com/MEWA_KSA" target="_blank" rel="noreferrer">الانتقال إلى منصة X<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </article>
     <article class="service-card">
       <span class="icon-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5h3.2l1.1 3.3-1.9 1.4a12.5 12.5 0 0 0 5.9 5.9l1.4-1.9 3.3 1.1v3.2c0 .9-.7 1.7-1.6 1.7A14.5 14.5 0 0 1 3.5 5.1c0-.9.8-1.6 1.7-1.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
       <h3>هاتف الوزارة</h3>
       <p class="card-desc">للتواصل مع الوزارة والإدارات الداخلية.</p>
       <span class="status-badge mint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>أيام العمل الرسمية 8:00 صباحاً - 2:00 مساءً</span>
-      <a class="btn primary" href="tel:0114016666">اتصل بهاتف الوزارة<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn primary" href="tel:20939" target="_blank" rel="noreferrer">اتصل بهاتف الوزارة<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="card-note">للاستفسارات العاجلة يمكن استخدام الرقم الموحد 939.</p>
-    </article>
-    <article class="service-card">
-      <span class="icon-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zm-7.01 15.24c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.39 1.01 2.56.12.17 1.75 2.67 4.23 3.74 2.49 1.08 2.49.72 2.94.69.45-.04 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.05-.11-.22-.16-.47-.28z"/></svg></span>
-      <h3>WhatsApp</h3>
-      <p class="card-desc">تواصل معنا عبر واتساب للاستفسارات العامة والحصول على الدعم من ممثلي خدمة المستفيدين.</p>
-      <span class="status-badge mint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>يعمل 24 ساعة جميع أيام الأسبوع</span>
-      <button type="button" class="btn disabled" disabled>قريباً<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </article></div>
             </div>
           </section>
@@ -1049,7 +1233,7 @@ img {
       <h3>التذاكر الإلكترونية</h3>
       <p class="card-desc">قدّم استفسارك أو شكواك إلكترونياً مع إمكانية إرفاق المستندات ومتابعة حالة التذكرة.</p>
       <span class="status-badge mint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>متاحة 24 ساعة</span>
-      <div class="btn-row"><a href="#" class="btn primary">تقديم تذكرة<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#" class="btn outline">متابعة تذكرة</a></div>
+      <div class="btn-row"><a href="https://csmnow.mewa.gov.sa/tss" class="btn primary" target="_blank" rel="noreferrer">تقديم تذكرة<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://csmnow.mewa.gov.sa/tss" class="btn outline" target="_blank" rel="noreferrer">متابعة تذكرة</a></div>
     </article>
     <article class="service-card">
       <span class="icon-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5h7l3 3V18a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 18V6A1.5 1.5 0 0 1 7 4.5Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.6"/><path d="m14 14 2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
@@ -1080,7 +1264,7 @@ img {
       <h3>حجز موعد</h3>
       <p class="card-desc">احجز موعداً للحضور الشخصي إلى فروع الوزارة.</p>
       <span class="status-badge mint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>متاحة 24 ساعة</span>
-      <a class="btn primary" href="#">احجز موعداً<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn primary" href="https://naama.sa/services/details/01029db0-66b0-4176-af79-8bda884350b3" target="_blank" rel="noreferrer">احجز موعداً<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       
     </article>
     <article class="service-card">
@@ -1088,7 +1272,7 @@ img {
       <h3>ديوان وفروع الوزارة</h3>
       <p class="card-desc">اعثر على أقرب ديوان أو فرع وتفاصيل التواصل وساعات العمل.</p>
       <span class="status-badge mint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>متاحة 24 ساعة</span>
-      <a class="btn primary" href="https://naama.sa/pages/contactus" target="_blank" rel="noreferrer">عرض الفروع<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button type="button" class="btn primary" id="open-branches" data-open-branches>عرض الفروع<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       
     </article></div>
             </div>
@@ -1125,7 +1309,7 @@ img {
                 <h2>ساعات العمل</h2>
                 <p>جدول موحّد لتوفر كل قناة أو خدمة.</p>
               </header>
-              <div class="hours-grid"><article class="hours-card"><h3>البريد الإلكتروني</h3><p>أيام العمل الرسمية 8:00 ص – 2:00 م</p></article><article class="hours-card"><h3>المحادثة الفورية</h3><p>أيام العمل الرسمية 8:00 ص – 6:00 م</p></article><article class="hours-card"><h3>منصة X</h3><p>24 ساعة – جميع أيام الأسبوع</p></article><article class="hours-card"><h3>WhatsApp</h3><p>قريباً</p></article><article class="hours-card"><h3>الرقم الموحد 939</h3><p>24 ساعة – جميع أيام الأسبوع</p></article><article class="hours-card"><h3>سنترال الوزارة</h3><p>أيام العمل الرسمية 8:00 ص – 2:00 م</p></article><article class="hours-card"><h3>التذاكر الإلكترونية</h3><p>24 ساعة</p></article><article class="hours-card"><h3>الاستعلام عن المعاملات</h3><p>24 ساعة</p></article><article class="hours-card"><h3>توريد المعاملات</h3><p>24 ساعة</p></article><article class="hours-card"><h3>حجز موعد</h3><p>24 ساعة</p></article><article class="hours-card"><h3>الزيارة الافتراضية</h3><p>قريباً</p></article></div>
+              <div class="hours-grid"><article class="hours-card"><h3>البريد الإلكتروني</h3><p>أيام العمل الرسمية 8:00 ص – 2:00 م</p></article><article class="hours-card"><h3>المحادثة الفورية</h3><p>أيام العمل الرسمية 8:00 ص – 6:00 م</p></article><article class="hours-card"><h3>منصة X</h3><p>24 ساعة – جميع أيام الأسبوع</p></article><article class="hours-card"><h3>الرقم الموحد 939</h3><p>24 ساعة – جميع أيام الأسبوع</p></article><article class="hours-card"><h3>سنترال الوزارة</h3><p>أيام العمل الرسمية 8:00 ص – 2:00 م</p></article><article class="hours-card"><h3>التذاكر الإلكترونية</h3><p>24 ساعة</p></article><article class="hours-card"><h3>الاستعلام عن المعاملات</h3><p>24 ساعة</p></article><article class="hours-card"><h3>توريد المعاملات</h3><p>24 ساعة</p></article><article class="hours-card"><h3>حجز موعد</h3><p>24 ساعة</p></article><article class="hours-card"><h3>الزيارة الافتراضية</h3><p>قريباً</p></article></div>
             </div>
           </section>
 
@@ -1210,18 +1394,84 @@ img {
         </div>
       </div>
     </footer>
+
+    <section id="branches-view" class="branches-view" aria-label="ديوان وفروع الوزارة" hidden>
+      <div class="branches-page">
+        <button type="button" class="branches-back" id="close-branches" data-close-branches>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          العودة إلى تواصل
+        </button>
+
+        <div class="guide-banner" aria-labelledby="guide-title">
+          <div>
+            <h2 id="guide-title">دليل استقبال الشكاوى</h2>
+            <p>
+              يهدف هذا الدليل إلى توضيح آلية استقبال الشكاوى والتعامل معها من خلال منظومة متكاملة وموحدة لتقديم الدعم للمستفيدين من الخدمات المقدمة ورفع مستوى رضاهم عن معالجة الشكاوى والطلبات.
+            </p>
+          </div>
+          <button type="button" class="guide-btn">
+            استعراض الدليل
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v12m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div>
+          <h2 class="branches-section-title">الإتجاه إلى الوزارة</h2>
+          <div class="map-card">
+            <div class="map-frame">
+              <iframe
+                title="موقع ديوان الوزارة على الخريطة"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=24.722257,46.756607&hl=ar&z=17&t=k&output=embed"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="address-bar" id="address-bar">
+              <span class="pin" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s6-5.2 6-10.2A6 6 0 0 0 6 10.8C6 15.8 12 21 12 21Z" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="10.5" r="2.2" stroke="#fff" stroke-width="1.7"/></svg>
+              </span>
+              <p>
+                <strong>العنوان الوطني:</strong>
+                RHKB7796 ص ب 11195 - الرياض / الرياض، الدائري الشرقي، حي الملك عبدالله
+              </p>
+              <button type="button" class="address-close" id="address-close" aria-label="إخفاء العنوان">×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hours-board">
+          <h2 class="branches-section-title">مواعيد الدوام الرسمي للوزارة</h2>
+          <p class="hours-text">الأحد - الساعة 8:00 صباحاً الخميس - الساعة 02:15 مساءاً</p>
+          <div class="hours-track" role="group" aria-label="فترة الدوام الرسمي">
+            <div class="hours-point">
+              <span class="badge">من</span>
+              <span>الأحد - الساعة 8:00 صباحاً</span>
+            </div>
+            <div class="hours-mid" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              إلى
+            </div>
+            <div class="hours-point">
+              <span>الخميس - الساعة 02:15 مساءاً</span>
+              <span class="badge">إلى</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
   <script>
 
 (function () {
   var guideCards = [
-    { id: 'g1', intent: 'أريد التحدث مع موظف', channel: 'الرقم الموحد 939', tab: 'channels', keywords: ['تحدث', 'موظف', 'اتصال', '939', 'رقم'] },
+    { id: 'g1', intent: 'أريد التحدث مع موظف', channel: 'الرقم الموحد 939', tab: 'channels', href: 'tel:20939', keywords: ['تحدث', 'موظف', 'اتصال', '939', 'رقم'] },
     { id: 'g2', intent: 'أريد متابعة تذكرة', channel: 'التذاكر الإلكترونية', tab: 'eservices', keywords: ['متابعة', 'تذكرة', 'تذاكر'] },
-    { id: 'g3', intent: 'أريد تقديم معاملة جديدة', channel: 'توريد المعاملات', tab: 'eservices', keywords: ['تقديم', 'معاملة', 'جديدة', 'توريد'] },
+    { id: 'g3', intent: 'أريد تقديم معاملة جديدة', channel: 'توريد المعاملات', tab: 'eservices', href: 'https://naama.sa/services/details/c9117e48-d9fe-4ced-b626-b6e768420d8c', keywords: ['تقديم', 'معاملة', 'جديدة', 'توريد'] },
     { id: 'g4', intent: 'أريد التواصل مع إدارة داخل الوزارة', channel: 'هاتف الوزارة', tab: 'channels', keywords: ['إدارة', 'وزارة', 'سنترال', 'تواصل', 'هاتف'] },
-    { id: 'g5', intent: 'أريد متابعة أخبار الوزارة', channel: 'منصة X', tab: 'channels', keywords: ['أخبار', 'منصة', 'تويتر'] },
+    { id: 'g5', intent: 'أريد متابعة أخبار الوزارة', channel: 'منصة X', tab: 'channels', href: 'https://x.com/MEWA_KSA', keywords: ['أخبار', 'منصة', 'تويتر'] },
     { id: 'g6', intent: 'أريد تقديم شكوى أو بلاغ', channel: 'التذاكر الإلكترونية', tab: 'eservices', keywords: ['شكوى', 'بلاغ', 'تقديم'] },
-    { id: 'g7', intent: 'أريد متابعة معاملة', channel: 'الاستعلام عن المعاملات', tab: 'eservices', keywords: ['متابعة', 'معاملة', 'استعلام'] },
+    { id: 'g7', intent: 'أريد متابعة معاملة', channel: 'الاستعلام عن المعاملات', tab: 'eservices', href: 'https://naama.sa/services/details/c9117e48-d9fe-4ced-b626-b6e768420d8c', keywords: ['متابعة', 'معاملة', 'استعلام'] },
     { id: 'g8', intent: 'أحتاج إلى زيارة الفرع', channel: 'حجز موعد', tab: 'visit', keywords: ['زيارة', 'فرع', 'موعد', 'حجز'] },
     { id: 'g9', intent: 'أريد مراسلة الوزارة', channel: 'البريد الإلكتروني', tab: 'channels', keywords: ['مراسلة', 'بريد', 'إلكتروني', 'ايميل'] },
     { id: 'g10', intent: 'أحتاج إلى تواصل مرئي مع موظف', channel: 'الزيارة الافتراضية (قريباً)', tab: 'channels', keywords: ['مرئي', 'افتراضي', 'فيديو', 'زيارة'], soon: true }
@@ -1315,9 +1565,10 @@ img {
     }
 
     guideGrid.innerHTML = results.map(function (card) {
-      return '<article class="guide-card"><h3>' + card.intent + '</h3>' +
-        '<button type="button" class="btn primary' + (card.soon ? ' soon' : '') + '" data-goto="' + card.tab + '">' +
-        card.channel + arrow + '</button></article>';
+      var action = card.href
+        ? '<a class="btn primary' + (card.soon ? ' soon' : '') + '" href="' + card.href + '" target="_blank" rel="noreferrer">' + card.channel + arrow + '</a>'
+        : '<button type="button" class="btn primary' + (card.soon ? ' soon' : '') + '" data-goto="' + card.tab + '">' + card.channel + arrow + '</button>';
+      return '<article class="guide-card"><h3>' + card.intent + '</h3>' + action + '</article>';
     }).join('');
 
     guideGrid.querySelectorAll('[data-goto]').forEach(function (btn) {
@@ -1335,6 +1586,53 @@ img {
   });
 
   renderGuide(guideCards, null);
+
+  var branchesView = document.getElementById('branches-view');
+
+  function buildBranchesDocument() {
+    var page = branchesView && branchesView.querySelector('.branches-page');
+    if (!page) return null;
+    var clone = page.cloneNode(true);
+    var back = clone.querySelector('[data-close-branches]');
+    if (back) back.remove();
+    var css = [
+      ':root{--green-primary:#1c8054;--green-dark:#146644;--text:#1a1a1a;--text-muted:#6b7280;--border:#e5e7eb;--bg-page:#f3f7f7;--white:#fff;--radius-card:12px;--radius-btn:8px;--shadow-card:0 1px 2px rgba(16,24,40,.04),0 4px 12px rgba(16,24,40,.04);font-family:Segoe UI,Tahoma,sans-serif}',
+      '*{box-sizing:border-box}html{direction:rtl}body{margin:0;background:var(--bg-page);color:var(--text);line-height:1.7}',
+      '.branches-page{max-width:1100px;margin:0 auto;padding:28px 20px 48px;display:grid;gap:28px}',
+      '.guide-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(105deg,#1f8a5a 0%,#166b45 100%);color:#fff;border-radius:var(--radius-card);padding:28px 32px;box-shadow:0 8px 24px rgba(20,102,68,.18)}',
+      '.guide-banner h2{margin:0 0 8px;font-size:1.55rem;font-weight:700}.guide-banner p{margin:0;max-width:52ch;opacity:.95;font-size:.95rem}',
+      '.guide-btn{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;background:#fff;color:var(--green-primary);border:0;border-radius:var(--radius-btn);padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}',
+      '.branches-section-title{margin:0 0 14px;font-size:1.25rem;color:var(--green-primary);font-weight:700}',
+      '.map-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-card)}',
+      '.map-frame{position:relative;height:min(52vh,460px);background:#dfe8e4}.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}',
+      '.address-bar{display:flex;align-items:center;gap:12px;background:var(--green-primary);color:#fff;padding:14px 18px}',
+      '.address-bar .pin{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}',
+      '.address-bar p{margin:0;font-size:.95rem;flex:1}',
+      '.address-close{flex-shrink:0;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:1.1rem;cursor:pointer;line-height:1}',
+      '.hours-board{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-card);padding:24px;box-shadow:var(--shadow-card)}',
+      '.hours-board .hours-text{margin:0 0 18px;color:var(--text-muted);font-size:.98rem}',
+      '.hours-track{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#eaf6f0;border-radius:999px;padding:14px 18px;flex-wrap:wrap}',
+      '.hours-point{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--green-dark)}',
+      '.hours-point .badge{width:42px;height:42px;border-radius:50%;background:var(--green-primary);color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700;flex-shrink:0}',
+      '.hours-mid{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--green-primary);font-size:.85rem;font-weight:700}',
+      '@media (max-width:720px){.guide-banner{flex-direction:column;align-items:stretch;padding:22px}.guide-btn{justify-content:center}.hours-track{border-radius:16px;flex-direction:column;align-items:stretch}.hours-mid{transform:rotate(90deg);margin:4px 0}}'
+    ].join('');
+    return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ديوان وفروع الوزارة</title><style>' + css + '</style></head><body><div class="branches-page">' + clone.innerHTML + '</div><script>(function(){var b=document.getElementById("address-bar");var c=document.getElementById("address-close");if(b&&c){c.addEventListener("click",function(){b.hidden=true;});}})();<\/script></body></html>';
+  }
+
+  function openBranches() {
+    var html = buildBranchesDocument();
+    if (!html) return;
+    var win = window.open('', '_blank');
+    if (!win) return;
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+  }
+
+  document.querySelectorAll('[data-open-branches]').forEach(function (btn) {
+    btn.addEventListener('click', openBranches);
+  });
 })();
 
   </script>
