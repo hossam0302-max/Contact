@@ -1466,14 +1466,14 @@ img {
 (function () {
   var guideCards = [
     { id: 'g1', intent: 'أريد التحدث مع موظف', channel: 'الرقم الموحد 939', tab: 'channels', href: 'tel:20939', keywords: ['تحدث', 'موظف', 'اتصال', '939', 'رقم'] },
-    { id: 'g2', intent: 'أريد متابعة تذكرة', channel: 'التذاكر الإلكترونية', tab: 'eservices', keywords: ['متابعة', 'تذكرة', 'تذاكر'] },
+    { id: 'g2', intent: 'أريد متابعة تذكرة', channel: 'التذاكر الإلكترونية', tab: 'eservices', href: 'https://csmnow.mewa.gov.sa/naama?sId=tss', keywords: ['متابعة', 'تذكرة', 'تذاكر'] },
     { id: 'g3', intent: 'أريد تقديم معاملة جديدة', channel: 'توريد المعاملات', tab: 'eservices', href: 'https://naama.sa/services/details/c9117e48-d9fe-4ced-b626-b6e768420d8c', keywords: ['تقديم', 'معاملة', 'جديدة', 'توريد'] },
     { id: 'g4', intent: 'أريد التواصل مع إدارة داخل الوزارة', channel: 'هاتف الوزارة', tab: 'channels', keywords: ['إدارة', 'وزارة', 'سنترال', 'تواصل', 'هاتف'] },
     { id: 'g5', intent: 'أريد متابعة أخبار الوزارة', channel: 'منصة X', tab: 'channels', href: 'https://x.com/MEWA_KSA', keywords: ['أخبار', 'منصة', 'تويتر'] },
-    { id: 'g6', intent: 'أريد تقديم شكوى أو بلاغ', channel: 'التذاكر الإلكترونية', tab: 'eservices', keywords: ['شكوى', 'بلاغ', 'تقديم'] },
+    { id: 'g6', intent: 'أريد تقديم شكوى أو بلاغ', channel: 'التذاكر الإلكترونية', tab: 'eservices', href: 'https://csmnow.mewa.gov.sa/tss', keywords: ['شكوى', 'بلاغ', 'تقديم'] },
     { id: 'g7', intent: 'أريد متابعة معاملة', channel: 'الاستعلام عن المعاملات', tab: 'eservices', href: 'https://naama.sa/services/details/c9117e48-d9fe-4ced-b626-b6e768420d8c', keywords: ['متابعة', 'معاملة', 'استعلام'] },
-    { id: 'g8', intent: 'أحتاج إلى زيارة الفرع', channel: 'حجز موعد', tab: 'visit', keywords: ['زيارة', 'فرع', 'موعد', 'حجز'] },
-    { id: 'g9', intent: 'أريد مراسلة الوزارة', channel: 'البريد الإلكتروني', tab: 'channels', keywords: ['مراسلة', 'بريد', 'إلكتروني', 'ايميل'] },
+    { id: 'g8', intent: 'أحتاج إلى زيارة الفرع', channel: 'حجز موعد', tab: 'visit', href: 'https://naama.sa/services/details/01029db0-66b0-4176-af79-8bda884350b3', keywords: ['زيارة', 'فرع', 'موعد', 'حجز'] },
+    { id: 'g9', intent: 'أريد مراسلة الوزارة', channel: 'البريد الإلكتروني', tab: 'channels', href: 'mailto:E-services@mewa.gov.sa', keywords: ['مراسلة', 'بريد', 'إلكتروني', 'ايميل'] },
     { id: 'g10', intent: 'أحتاج إلى تواصل مرئي مع موظف', channel: 'الزيارة الافتراضية (قريباً)', tab: 'channels', keywords: ['مرئي', 'افتراضي', 'فيديو', 'زيارة'], soon: true }
   ];
 
